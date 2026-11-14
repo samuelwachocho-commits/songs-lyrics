@@ -110,6 +110,11 @@ body.hasmp #add{bottom:calc(112px + env(safe-area-inset-bottom,0px))}body.hasmp 
 body.hasnav #mp{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 #svchips,#svpchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .padd{flex:none;margin-left:8px;border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-weight:700;align-self:flex-start}
+header .hb{font-size:.82rem;padding:8px 9px;white-space:nowrap}header .top{gap:6px}header h1{font-size:1.35rem}
+#pchips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;align-items:center}
+#pchips .plab{flex:none;font-size:.75rem;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.gh{margin:18px 0 4px;font-weight:700;color:var(--mute);letter-spacing:.05em;font-size:.82rem}
+#ptchips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
 #vau{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 #vau button,.sm2{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 6px 0 0;cursor:pointer;font-weight:600}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20;display:none;max-width:90%}
@@ -118,7 +123,7 @@ body.hasnav #mp{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 <header>
-  <div class="top"><h1>Nyimbo</h1><div class="tb"><button class="hb" id="svc">Playlists</button><button class="hb" id="menu">Menu</button></div></div>
+  <div class="top"><h1>Nyimbo</h1><div class="tb"><button class="hb" id="svcl">Service list</button><button class="hb" id="svc">Playlists</button><button class="hb" id="menu">Menu</button></div></div>
   <input id="q" type="search" placeholder="Search title, number or lyrics" aria-label="Search songs">
 </header>
 <div class="chips" id="chips"></div>
@@ -149,6 +154,7 @@ body.hasnav #mp{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
     <div id="svl"></div>
     <div class="row"><button id="svadd" type="button">+ Add songs</button><button id="svplay" class="pri" type="button">▶ Play audio</button></div>
     <div class="row"><button id="svstart" class="pri" type="button">Start lyrics</button><button id="svproj" type="button">Projector</button></div>
+    <div class="row" style="align-items:center"><select class="f" id="svpart" style="flex:1"></select><button id="svaddpart" type="button" style="flex:none;width:auto">Add whole part</button></div>
     <div class="row" style="align-items:center"><select class="f" id="svtype" style="flex:1"></select><button id="svaddtype" type="button" style="flex:none;width:auto">Add whole type</button></div>
     <div id="svpick" style="display:none;margin-top:16px"><div id="svpchips"></div><input class="f" id="svq" type="search" placeholder="Search songs to add" autocomplete="off"><div id="svres"></div></div>
   </div>
@@ -158,6 +164,19 @@ body.hasnav #mp{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   <div class="mpc"><button id="mpprev" aria-label="Previous">⏮</button><button id="mpplay" aria-label="Play or pause">▶</button><button id="mpnext" aria-label="Next">⏭</button><input type="range" id="mps" min="0" max="1000" value="0" aria-label="Seek"><button id="mpmode">Play all</button></div></div>
 <input type="file" id="aufile" accept="audio/*" style="display:none">
 <input type="file" id="aumany" accept="audio/*" multiple style="display:none">
+
+<div class="sheet" id="psheet">
+  <div class="bar"><button id="psback">Back</button><span class="sp"></span><button id="psnew">+ Part</button></div>
+  <div class="wrap"><h2 style="font-family:Literata,Georgia,serif;margin:0 0 4px">Service list</h2><p class="note" id="psnote">Tap a part of the service to see its songs, sorted by type.</p><div id="psl"></div></div>
+</div>
+<div class="sheet" id="pdsheet">
+  <div class="bar"><button id="pdback">Back</button><span class="sp"></span><button id="pdedit">+ Add or remove songs</button></div>
+  <div class="wrap"><h2 id="pdtitle" style="font-family:Literata,Georgia,serif;margin:0 0 4px"></h2><p class="note" id="pdnote"></p><div class="row" style="margin:0 0 6px"><button id="pdplay" class="pri" type="button">▶ Play audio</button></div><div id="pdl"></div></div>
+</div>
+<div class="sheet" id="ptsheet">
+  <div class="bar"><button id="ptdone">Done</button><span class="sp"></span><button id="ptdel">Delete part</button></div>
+  <div class="wrap"><h2 id="pttitle" style="font-family:Literata,Georgia,serif;margin:0 0 4px"></h2><p class="note" id="ptnote"></p><div id="ptchips"></div><input class="f" id="ptq" type="search" placeholder="Search songs" autocomplete="off"><div id="ptres"></div></div>
+</div>
 
 <div class="sheet" id="view">
   <div class="bar"><button id="back">Back</button><span class="sp"></span><button id="fav">☆</button><button id="shr">Share</button><button id="sm">A-</button><button id="lg">A+</button><button id="ed">Edit</button>
@@ -179,6 +198,7 @@ body.hasnav #mp{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
     <label for="t">Song title</label><input class="f" id="t" autocomplete="off" style="text-transform:uppercase"><div id="sug"></div>
     <label>Song types (tick all that fit)</label><div id="cbox"></div>
     <input class="f" id="nc" placeholder="Or add a new type" style="margin-top:8px">
+    <label>Service part (where this song is used)</label><div id="pbox"></div>
     <label for="l">Lyrics</label><textarea class="f" id="l" placeholder="Type or paste the lyrics here"></textarea><div id="lsug"></div>
     <div class="row" style="margin-top:8px"><button type="button" data-ins="Verse">+ Verse</button><button type="button" data-ins="Chorus">+ Chorus</button><button type="button" data-ins="Bridge">+ Bridge</button></div>
     <label for="z">Notes (key, solfa, instructions)</label><textarea class="f" id="z" style="min-height:90px"></textarea>
@@ -323,6 +343,14 @@ function renderTypes(){
   }).join('');
 }
 
+/* ---- service parts ---- */
+var DEF_PARTS=['CALL TO WORSHIP','ADORATION','CONFESSION','DECLARATION','PRAYER','SURRENDER','ALTAR CALL','BENEDICTION','THANKSGIVING'];
+var curP='',ptF='ALL';
+function parts(){return local.parts||DEF_PARTS}
+function typeOrder(){var pref=['WORSHIP','SLOW WORSHIP','FAST WORSHIP','SOFT PRAISE','PRAISE','REGGAE','HYMNS'],all=cats();return pref.filter(function(p){return all.indexOf(p)>-1}).concat(all.filter(function(c){return pref.indexOf(c)<0}))}
+function grpOf(s,ord){if(cur!=='All'&&tc(s).indexOf(cur)>-1)return cur;return ord.filter(function(o){return tc(s).indexOf(o)>-1})[0]||tc(s)[0]||'OTHER'}
+function byPartOrder(list){var ord=typeOrder();return list.slice().sort(function(a,b){var x=ord.indexOf(grpOf(a,ord)),y=ord.indexOf(grpOf(b,ord));if(x!==y)return x-y;return a.title.localeCompare(b.title)})}
+function addPart(n){n=String(n||'').replace(/\s+/g,' ').trim().toUpperCase();if(!n)return;if(parts().indexOf(n)>-1){toast('That part already exists');return}local.parts=parts().concat(n);saveLocal();render()}
 /* ---- list ---- */
 function render(){
   var langs=[];songs.forEach(function(s){if(s.lang&&langs.indexOf(s.lang)<0)langs.push(s.lang)});
@@ -341,26 +369,64 @@ function render(){
     if(!isNaN(x)&&isNaN(y))return -1;if(isNaN(x)&&!isNaN(y))return 1;
     return a.title.localeCompare(b.title);
   });
+  var gk={};
   var inst=(deferred&&!isStandalone())?'<div class="banner"><b>Install Nyimbo on this phone</b><button id="doinst">Install app</button></div>':'';
   window._items=items;var na=items.filter(function(s){return AU.ids[s.id]}).length;
   var nl=songs.filter(function(s){return !(s.lyrics&&s.lyrics.trim())}).length;
-  var ban=inst+((na&&cur.indexOf('L:')!==0&&cur!=='Needs lyrics'?'<div class="banner"><b>🎵 '+na+' song'+(na>1?'s':'')+' with audio'+(cur==='All'?'':' · '+esc(cur))+'</b><button id="doplay">▶ Play all</button></div>':'')+((cur==='Needs lyrics'&&nl)?'<div class="banner"><b>'+nl+' songs need lyrics</b><button id="dolq">Add lyrics one by one</button></div>':''));
+  var pban='';
+  var ban=inst+pban+((na&&cur.indexOf('L:')!==0&&cur!=='Needs lyrics'?'<div class="banner"><b>🎵 '+na+' song'+(na>1?'s':'')+' with audio'+(cur==='All'?'':' · '+esc(cur))+'</b><button id="doplay">▶ Play all</button></div>':'')+((cur==='Needs lyrics'&&nl)?'<div class="banner"><b>'+nl+' songs need lyrics</b><button id="dolq">Add lyrics one by one</button></div>':''));
+  var lastG='';
   $('list').innerHTML=ban+(items.length?items.map(function(s){
-    return '<button class="song" data-id="'+esc(s.id)+'"><span>'+(s.num?'<span class="num">'+esc(s.num)+'</span>':'')+'<b>'+esc(s.title)+'</b>'+(isComplete(s)?' <span class="ok" role="img" aria-label="Complete">✓</span>':'')+'</span><span class="tag">'+(AU.ids[s.id]?'🎵 ':'')+(favs[s.id]?'★ ':'')+(cur==='🕘 Updated'?esc(fmtD(s.upd))+' · ':'')+esc(tc(s).join(', '))+'</span><span class="padd" role="button" aria-label="Add to playlist" data-padd="'+esc(s.id)+'">＋</span></button>'
-  }).join(''):'<div class="empty">'+(cur==='★ Favourites'?'No favourites yet.<br>Open a song and tap ☆.':(cur==='🕘 Updated'?'Nothing updated yet.<br>Songs you add or edit appear here, newest first.':cur==='🎵 Audio'?'No audio yet.<br>Open a song and tap “Add audio”, or use Menu → Add audio files.':'No songs here yet.<br>Tap “Add song” to add one.'))+'</div>');
+    var gh='';if(gk[s.id]&&gk[s.id]!==lastG){lastG=gk[s.id];gh='<div class="gh">'+esc(lastG)+' ('+items.filter(function(z){return gk[z.id]===lastG}).length+')</div>'}
+    return gh+'<button class="song" data-id="'+esc(s.id)+'"><span>'+(s.num?'<span class="num">'+esc(s.num)+'</span>':'')+'<b>'+esc(s.title)+'</b>'+(isComplete(s)?' <span class="ok" role="img" aria-label="Complete">✓</span>':'')+'</span><span class="tag">'+(AU.ids[s.id]?'🎵 ':'')+(favs[s.id]?'★ ':'')+(cur==='🕘 Updated'?esc(fmtD(s.upd))+' · ':'')+esc(tc(s).join(', '))+'</span><span class="padd" role="button" aria-label="Add to playlist" data-padd="'+esc(s.id)+'">＋</span></button>'
+  }).join(''):'<div class="empty">'+(cur==='★ Favourites'?'No favourites yet.<br>Open a song and tap ☆.':(cur==='🕘 Updated'?'Nothing updated yet.<br>Songs you add or edit appear here, newest first.':cur==='🎵 Audio'?'No audio yet.<br>Open a song and tap “Add audio”, or use Menu → Add audio files.':(curP?'No songs tagged for '+esc(curP)+' yet.<br>Tap “Add or remove songs” above to choose them.':'No songs here yet.<br>Tap “Add song” to add one.')))+'</div>');
 }
 $('chips').onclick=function(e){
   if(e.target.getAttribute('data-add')){var n=prompt('New song type (for example: Slow worship)');if(n)addType(n);return;}
   var c=e.target.getAttribute('data-c');if(c){cur=c;render();}};
 $('q').oninput=render;
-$('list').onclick=function(e){if(e.target.id==='doinst'){$('inst').onclick();return;}if(e.target.id==='dolq'){startQueue();return;}var pa=e.target.closest('.padd');if(pa){pickId=pa.getAttribute('data-padd');plpRender();$('plpick').classList.add('on');return}if(e.target.id==='doplay'){playQueue((window._items||[]).map(function(s){return s.id}),cur==='All'?'All songs':cur);return}var b=e.target.closest('.song');if(b){navIds=(window._items||[]).map(function(s){return s.id});openSong(b.getAttribute('data-id'),false,true)}};
+$('list').onclick=function(e){if(e.target.id==='doinst'){$('inst').onclick();return;}if(e.target.id==='dolq'){startQueue();return;}var pa=e.target.closest('.padd');if(pa){pickId=pa.getAttribute('data-padd');plpRender();$('plpick').classList.add('on');return}if(e.target.id==='dopt'){ptF='ALL';$('ptq').value='';ptRender();$('ptsheet').classList.add('on');return}if(e.target.id==='doplay'){playQueue((window._items||[]).map(function(s){return s.id}),cur==='All'?'All songs':cur);return}var b=e.target.closest('.song');if(b){navIds=(window._items||[]).map(function(s){return s.id});openSong(b.getAttribute('data-id'),false,true)}};
+
+function partGroups(p){var cs=cur;cur='All';var ord=typeOrder(),g={};songs.filter(function(x){return (x.parts||[]).indexOf(p)>-1}).forEach(function(x){var t=grpOf(x,ord);(g[t]=g[t]||[]).push(x)});cur=cs;return ord.filter(function(k){return g[k]}).concat(Object.keys(g).filter(function(k){return ord.indexOf(k)<0})).map(function(k){return [k,g[k].sort(function(a,b){return a.title.localeCompare(b.title)})]})}
+function psRender(){
+  $('psl').innerHTML=parts().map(function(p){var n=songs.filter(function(x){return (x.parts||[]).indexOf(p)>-1}).length;return '<button class="sg" data-part="'+esc(p)+'"><span>'+esc(p)+'</span><span class="tag">'+n+' song'+(n===1?'':'s')+'</span></button>'}).join('');
+}
+function pdRender(){
+  var gs=partGroups(curP),all=[];gs.forEach(function(g){all=all.concat(g[1])});
+  $('pdtitle').textContent=curP;
+  $('pdnote').textContent=all.length?all.length+' song'+(all.length>1?'s':'')+', sorted by type. Tap a song to open it.':'No songs yet. Tap "+ Add or remove songs" to choose songs for this part.';
+  $('pdl').innerHTML=gs.map(function(g){return '<div class="gh">'+esc(g[0])+' ('+g[1].length+')</div>'+g[1].map(function(x){return '<button class="sg" data-ps="'+esc(x.id)+'"><span>'+esc(x.title)+'</span><span class="tag">'+(AU.ids[x.id]?'🎵 ':'')+(isComplete(x)?'✓':'')+'</span></button>'}).join('')}).join('');
+  $('pdplay').style.display=all.some(function(x){return AU.ids[x.id]})?'':'none';
+  window._pdIds=all.map(function(x){return x.id});
+}
+$('svcl').onclick=function(){psRender();$('psheet').classList.add('on')};
+$('psback').onclick=function(){$('psheet').classList.remove('on')};
+$('psnew').onclick=function(){var n=prompt('New service part (for example: Offering)');if(n){addPart(n);psRender()}};
+$('psl').onclick=function(e){var b=e.target.closest('.sg');if(!b)return;curP=b.getAttribute('data-part');pdRender();$('pdsheet').classList.add('on')};
+$('pdback').onclick=function(){$('pdsheet').classList.remove('on');curP='';psRender()};
+$('pdedit').onclick=function(){ptF='ALL';$('ptq').value='';ptRender();$('ptsheet').classList.add('on')};
+$('pdplay').onclick=function(){playQueue(window._pdIds||[],curP)};
+$('pdl').onclick=function(e){var b=e.target.closest('.sg');if(!b)return;navIds=(window._pdIds||[]).slice();openSong(b.getAttribute('data-ps'),false,true)};
+function ptRender(){
+  var q=fold($('ptq').value).trim(),has=function(s){return (s.parts||[]).indexOf(curP)>-1};
+  $('pttitle').textContent=curP;
+  var n=songs.filter(has).length;$('ptnote').textContent=n+' song'+(n===1?'':'s')+' in this part. Tap a song to add it, tap again to remove it.';
+  $('ptchips').innerHTML=['ALL'].concat(cats()).map(function(c){return '<button class="chip" aria-pressed="'+(c===ptF)+'" data-pf="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  var r=songs.filter(function(s){return (ptF==='ALL'||tc(s).indexOf(ptF)>-1)&&(!q||fold(s.num+' '+s.title+' '+s.lyrics).indexOf(q)>-1)}).sort(function(a,b){return (has(b)?1:0)-(has(a)?1:0)||a.title.localeCompare(b.title)}).slice(0,100);
+  $('ptres').innerHTML=r.map(function(s){return '<button class="sg" data-pt="'+esc(s.id)+'"><span>'+esc(s.title)+'</span><span class="tag">'+(has(s)?'✓ in':'+ add')+'</span></button>'}).join('')||'<p class="note">No songs found.</p>';
+}
+$('ptq').oninput=ptRender;
+$('ptchips').onclick=function(e){var f=e.target.getAttribute('data-pf');if(f){ptF=f;ptRender()}};
+$('ptres').onclick=function(e){var b=e.target.closest('.sg');if(!b)return;var sg=songs.filter(function(x){return x.id===b.getAttribute('data-pt')})[0];if(!sg)return;var a=(sg.parts||[]).slice(),i=a.indexOf(curP);if(i>-1)a.splice(i,1);else a.push(curP);sg.parts=a;put(sg);ptRender()};
+$('ptdone').onclick=function(){$('ptsheet').classList.remove('on');render();if($('pdsheet').classList.contains('on'))pdRender();psRender()};
+$('ptdel').onclick=function(){if(!confirm('Delete the part "'+curP+'"? The songs stay in the app.'))return;var d=curP;local.parts=parts().filter(function(x){return x!==d});songs.forEach(function(x){if(x.parts)x.parts=x.parts.filter(function(y){return y!==d})});curP='';saveLocal();$('ptsheet').classList.remove('on');$('pdsheet').classList.remove('on');psRender();render()};
 
 /* ---- viewer ---- */
 var svcMode=false,svcIdx=0,navIds=[],pickId=null,plF='ALL',plPF='ALL';
 function openSong(id,fromSvc,nav){
   viewing=songs.filter(function(s){return s.id===id})[0];if(!viewing)return;
   svcMode=!!fromSvc;if(!nav&&!fromSvc)navIds=[];updSvcNav();$('vsv').textContent=inAnyPl(id)?'✓ In playlist':'+ Playlist';auBox();
-  $('vt').textContent=(viewing.num?viewing.num+'. ':'')+viewing.title;$('vc').textContent=tc(viewing).join(' · ')+(viewing.lang?' · '+viewing.lang:'')+(isComplete(viewing)?' · ✓ Complete':'');
+  $('vt').textContent=(viewing.num?viewing.num+'. ':'')+viewing.title;$('vc').textContent=tc(viewing).join(' · ')+(viewing.parts&&viewing.parts.length?' · '+viewing.parts.join(', '):'')+(viewing.lang?' · '+viewing.lang:'')+(isComplete(viewing)?' · ✓ Complete':'');
   $('vl').innerHTML=viewing.lyrics?lyricsHTML(viewing.lyrics):'<div class="ln">No lyrics yet. Tap Edit to add them.</div>';$('vl').style.fontSize=local.size+'px';
   $('vn').textContent=viewing.notes||'';$('vn').style.display=(viewing.notes&&viewing.notes.trim())?'block':'none';wakeOn();
   $('fav').textContent=favs[id]?'★':'☆';
@@ -394,9 +460,10 @@ function fillCats(sel){
   $('cbox').innerHTML=cats().map(function(c){return '<label class="ck"><input type="checkbox" value="'+esc(c)+'"'+(sel.indexOf(c)>-1?' checked':'')+'> '+esc(c)+'</label>'}).join('');
   $('nc').value='';
 }
+function fillParts(sel){$('pbox').innerHTML=parts().map(function(c){return '<label class="ck"><input type="checkbox" value="'+esc(c)+'"'+(sel.indexOf(c)>-1?' checked':'')+'> '+esc(c)+'</label>'}).join('')}
 function openForm(s){
   editing=s||null;
-  fillCats(s?tc(s):(cats().indexOf(cur)>-1?[cur]:[]));
+  fillCats(s?tc(s):(cats().indexOf(cur)>-1?[cur]:[]));fillParts(s?(s.parts||[]):(curP?[curP]:[]));
   fillLang(s&&s.lang);$('z').value=s?(s.notes||''):'';qUpdate();
   $('lsug').innerHTML='';$('sug').innerHTML='';$('n').value=s?(s.num||''):'';$('t').value=s?s.title:'';$('l').value=s?s.lyrics:'';
   $('del').style.display=s?'block':'none';
@@ -429,7 +496,7 @@ $('save').onclick=function(){
   if(dup){if(confirm('"'+dup.title+'" is already in your list. Open it to add this type there instead?')){$('form').classList.remove('on');openSong(dup.id);}return;}
   if(l.trim()&&!(editing&&editing.lyrics===l)){var sim=similarLyrics(l,editing&&editing.id);
     if(sim.length&&!confirm('These lyrics look the same as "'+sim[0].s.title+'" ('+Math.round(sim[0].r*100)+'% match). Save anyway?'))return;}
-  var song={id:editing?editing.id:newId(),num:n,title:t,cat:cs[0],cats:cs,lyrics:l,lang:$('lang').value,notes:$('z').value.replace(/\s+$/,'')};
+  var song={id:editing?editing.id:newId(),num:n,title:t,cat:cs[0],cats:cs,lyrics:l,lang:$('lang').value,notes:$('z').value.replace(/\s+$/,''),parts:[].slice.call(document.querySelectorAll('#pbox input:checked')).map(function(x){return x.value})};
   put(song).then(function(){
     $('form').classList.remove('on');closeView();render();
     if(queueMode){if(!l.trim())skipped[song.id]=1;nextQueue();}
@@ -468,7 +535,7 @@ window.addEventListener('appinstalled',function(){deferred=null;render();instSta
 $('inst').onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;instState();render()},function(){})};
 $('mback').onclick=function(){$('mn').classList.remove('on');render()};
 $('exp').onclick=function(){
-  var data=JSON.stringify({app:'nyimbo',songs:songs,playlists:pls()},null,1);
+  var data=JSON.stringify({app:'nyimbo',songs:songs,playlists:pls(),parts:parts()},null,1);
   if(dl){dl.save({filename:'nyimbo-backup.json',data:data}).then(function(){toast('Backup saved')},function(e){if(!e||e.code!=='declined')toast('Could not save the backup')});}
   else{try{var bl=new Blob([data],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='nyimbo-backup.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);toast('Backup file saved in your Downloads');return}catch(e){}
   try{navigator.clipboard.writeText(data).then(function(){toast('Backup copied. Paste it into a note to keep it.')},function(){toast('Could not copy the backup')});}catch(e){toast('Could not copy the backup')}}
@@ -486,11 +553,12 @@ $('file').onchange=function(){
       arr.forEach(function(s){
         if(!s||!s.title)return;
         var cs=(Array.isArray(s.cats)&&s.cats.length?s.cats.map(String):[String(s.cat||'Worship')]).map(function(c){return c.toUpperCase()});
-        var song={id:(s.id&&String(s.id))||newId(),num:String(s.num||''),title:String(s.title).toUpperCase(),cat:cs[0],cats:cs,lyrics:String(s.lyrics||''),lang:String(s.lang||''),notes:String(s.notes||'')};if(s.upd)song.upd=s.upd;
+        var song={id:(s.id&&String(s.id))||newId(),num:String(s.num||''),title:String(s.title).toUpperCase(),cat:cs[0],cats:cs,lyrics:String(s.lyrics||''),lang:String(s.lang||''),notes:String(s.notes||'')};if(s.upd)song.upd=s.upd;song.parts=Array.isArray(s.parts)?s.parts.map(function(x){return String(x).toUpperCase()}):[];
         if(byId[song.id]){ps.push(put(song));map[normT(song.title)]=song;added++;return;}
         var p=addOrMerge(song,map);if(p){ps.push(p);if(map[normT(song.title)]===song)added++;else merged++;}
       });
       noStamp=false;
+      if(Array.isArray(d.parts)){var pp=parts().slice();d.parts.forEach(function(x){x=String(x).toUpperCase();if(pp.indexOf(x)<0)pp.push(x)});local.parts=pp;saveLocal()}
       if(Array.isArray(d.playlists))d.playlists.forEach(function(p){if(!p||!p.name||!Array.isArray(p.ids))return;var x=plById(p.id)||pls().filter(function(q){return q.name===p.name})[0];if(!x){pls().push({id:p.id||('p'+Date.now().toString(36)),name:String(p.name),ids:p.ids.slice()})}else p.ids.forEach(function(i){if(x.ids.indexOf(i)<0)x.ids.push(i)})});saveLocal();
       Promise.all(ps).then(function(){toast('Restored '+added+' songs'+(merged?', merged '+merged+' repeats':''));render();});
     }catch(e){toast('That file is not a Nyimbo backup')}
@@ -573,6 +641,7 @@ function svcRender(){
   $('svl').innerHTML=l.map(function(s,i){return '<div class="srow"><span class="sn">'+(i+1)+'</span><button class="st" data-go="'+i+'">'+(AU.ids[s.id]?'🎵 ':'')+esc(s.title)+'</button><button class="mi" data-up="'+esc(s.id)+'" aria-label="Move up">↑</button><button class="mi" data-dn="'+esc(s.id)+'" aria-label="Move down">↓</button><button class="mi" data-rm="'+esc(s.id)+'" aria-label="Remove">✕</button></div>'}).join('');
   $('svstart').style.display=$('svproj').style.display=l.length?'':'none';
   $('svplay').style.display=na?'':'none';
+  $('svpart').innerHTML=parts().map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('');
   $('svtype').innerHTML=cats().map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('');
   saveLocal();
 }
@@ -594,6 +663,11 @@ $('svdel').onclick=function(){var p=curPl();if(!p)return;if(confirm('Delete the 
 $('svadd').onclick=function(){$('svpick').style.display='block';$('svq').value='';svcPick();$('svq').focus()};
 $('svq').oninput=svcPick;
 $('svres').onclick=function(e){var b=e.target.closest('.sg');if(!b)return;var id=b.getAttribute('data-add'),ids=svcIds(),i=ids.indexOf(id);if(i>-1)ids.splice(i,1);else ids.push(id);saveLocal();svcPick();svcRender()};
+$('svaddpart').onclick=function(){
+  var t=$('svpart').value,ids=svcIds(),n=0,sv=cur;cur='All';
+  byPartOrder(songs.filter(function(x){return (x.parts||[]).indexOf(t)>-1})).forEach(function(x){if(ids.indexOf(x.id)<0){ids.push(x.id);n++}});
+  cur=sv;saveLocal();svcRender();toast(n?'Added '+n+' songs for '+t:'No new songs for '+t+' (tag songs to this part first)');
+};
 $('svaddtype').onclick=function(){
   var t=$('svtype').value,ids=svcIds(),n=0;
   songs.filter(function(s){return tc(s).indexOf(t)>-1}).sort(function(a,b){var x=parseInt(a.num,10),y=parseInt(b.num,10);if(!isNaN(x)&&!isNaN(y)&&x!==y)return x-y;return a.title.localeCompare(b.title)}).forEach(function(s){if(ids.indexOf(s.id)<0){ids.push(s.id);n++}});
@@ -830,6 +904,7 @@ function findRepeats(){
 function mergeSongs(keepId,dropId){
   var k=songs.filter(function(s){return s.id===keepId})[0],d=songs.filter(function(s){return s.id===dropId})[0];if(!k||!d)return;
   var u=tc(k).slice();tc(d).forEach(function(c){if(u.indexOf(c)<0)u.push(c)});k.cats=u;k.cat=u[0];
+  k.parts=(k.parts||[]).concat((d.parts||[]).filter(function(x){return (k.parts||[]).indexOf(x)<0}));
   if(!(k.lyrics&&k.lyrics.trim())&&d.lyrics)k.lyrics=d.lyrics;
   if(!k.num&&d.num)k.num=d.num;if(!k.lang&&d.lang)k.lang=d.lang;
   if(d.notes&&d.notes.trim()&&(k.notes||'').indexOf(d.notes)<0)k.notes=((k.notes||'')+(k.notes?'\n':'')+d.notes);
