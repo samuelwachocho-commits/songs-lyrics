@@ -1,13 +1,13 @@
 {
- "name": "Nyimbo – Song Lyrics",
- "short_name": "Nyimbo",
+ "name": "Livelines \u2013 Song Lyrics",
+ "short_name": "Livelines",
  "description": "Song lyrics by type: hymns, reggae, praise, worship and more",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0f3d3a",
- "theme_color": "#0f3d3a",
+ "background_color": "#1a0b4a",
+ "theme_color": "#1a0b4a",
  "icons": [
   {
    "src": "icon-192.png",
