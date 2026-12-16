@@ -110,7 +110,7 @@ body.hasmp #add{bottom:calc(112px + env(safe-area-inset-bottom,0px))}body.hasmp 
 body.hasnav #mp{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 #svchips,#svpchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .padd{flex:none;margin-left:8px;border:1px solid var(--accent);background:var(--bg);border-radius:8px;padding:4px 9px;font-weight:700;font-size:.78rem;white-space:nowrap;align-self:flex-start}
-header .hb{font-size:.82rem;padding:8px 9px;white-space:nowrap}header .top{gap:6px}header h1{font-size:1.35rem}
+header .hb{font-size:.82rem;padding:8px 9px;white-space:nowrap}header .top{gap:6px;flex-wrap:wrap}header .tb{gap:6px;flex-wrap:wrap}header h1{font-size:1.35rem}
 .pdot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-left:4px;vertical-align:baseline}
 .pchip{display:inline-block;color:#fff;border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:.78rem;font-weight:600}
 #psl .sg{border-left:8px solid var(--pc,#999)}
@@ -129,7 +129,7 @@ header .hb{font-size:.82rem;padding:8px 9px;white-space:nowrap}header .top{gap:6
 </head>
 <body>
 <header>
-  <div class="top"><h1>Livelines</h1><div class="tb"><button class="hb" id="svcl">Service list</button><button class="hb" id="svc">Playlists</button><button class="hb" id="menu">Menu</button></div></div>
+  <div class="top"><h1>Livelines</h1><div class="tb"><button class="hb" id="svcl">Service list</button><button class="hb" id="svc">Playlists</button><button class="hb" id="favb">★ Favourites</button><button class="hb" id="menu">Menu</button></div></div>
   <input id="q" type="search" placeholder="Search title, number or lyrics" aria-label="Search songs">
 </header>
 <div class="chips" id="chips"></div>
@@ -217,7 +217,7 @@ header .hb{font-size:.82rem;padding:8px 9px;white-space:nowrap}header .top{gap:6
 <div class="sheet" id="mn">
   <div class="bar"><button id="mback">Back</button></div>
   <div class="wrap">
-    <h3 style="margin:0 0 6px">Show only</h3><div id="sfbox"><button class="mb" data-sf="🕘 Updated">🕘 Updated</button><button class="mb" data-sf="🎵 Audio">🎵 Audio</button><button class="mb" data-sf="★ Favourites">★ Favourites</button><button class="mb" data-sf="✓ Complete">✓ Complete</button><button class="mb" data-sf="Needs lyrics">Needs lyrics</button><button class="mb" data-sf="Not in Service list">Not in Service list</button></div><p class="note" id="mode"></p>
+    <h3 style="margin:0 0 6px">Show only</h3><div id="sfbox"><button class="mb" data-sf="🕘 Updated">🕘 Updated</button><button class="mb" data-sf="🎵 Audio">🎵 Audio</button><button class="mb" data-sf="✓ Complete">✓ Complete</button><button class="mb" data-sf="Needs lyrics">Needs lyrics</button><button class="mb" data-sf="Not in Service list">Not in Service list</button></div><p class="note" id="mode"></p>
     <div id="instbox"><h3 style="margin:0 0 6px">Install this app</h3><p class="note" id="insthelp"></p><button class="mb" id="inst" style="display:none">Install Livelines on this phone</button></div>
     <button class="mb" id="exp">Save a backup file</button>
     <button class="mb" id="imp">Restore from a backup file</button>
@@ -570,6 +570,7 @@ function openMenu(){
   $('mode').textContent='Songs are saved on this phone only. Save a backup file now and then so you never lose them.';renderTypes();
   fillPrint();instState();$('mn').classList.add('on');
 }
+$('favb').onclick=function(){cur=(cur==='★ Favourites')?'All':'★ Favourites';render();window.scrollTo(0,0)};
 $('menu').onclick=openMenu;
 $('sfbox').onclick=function(e){var f=e.target.getAttribute('data-sf');if(!f)return;cur=f;$('mn').classList.remove('on');render();window.scrollTo(0,0)};
 $('addtype').onclick=function(){addType($('ntype').value);$('ntype').value=''};
